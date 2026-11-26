@@ -1,0 +1,36 @@
+{
+  "name": "Pathfinding local",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "tokenAdmin",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "tokenMario",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "tokenLuigi",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "tokenEsaurito",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

@@ -1,0 +1,59 @@
+services:
+  db:
+    # Utilizza PostgreSQL versione 16 con immagine Alpine
+    image: postgres:16-alpine
+
+    # Variabili utilizzate per configurare il database PostgreSQL
+    environment:
+      # Nome del database, con un valore predefinito se la variabile non è presente
+      POSTGRES_DB: ${DB_NAME:-astar_db}
+
+      # Nome dell'utente PostgreSQL
+      POSTGRES_USER: ${DB_USER:-astar_user}
+
+      # Password dell'utente PostgreSQL
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-astar_pass}
+
+    # Salva i dati del database in un volume persistente
+    # in modo che non vengano persi quando il container viene ricreato
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    # Controlla periodicamente se PostgreSQL è pronto ad accettare connessioni
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-astar_user} -d ${DB_NAME:-astar_db}"]
+
+      # Intervallo tra un controllo e l'altro
+      interval: 3s
+
+      # Tempo massimo per ogni controllo
+      timeout: 3s
+
+      # Numero massimo di tentativi prima di considerare il servizio non disponibile
+      retries: 15
+
+  app:
+    # Costruisce l'immagine dell'applicazione utilizzando il Dockerfile
+    build: .
+
+    # Carica le variabili d'ambiente definite nel file .env
+    env_file: .env
+
+    environment:
+      # All'interno della rete Docker il database è raggiungibile
+      # utilizzando il nome del servizio "db"
+      DB_HOST: db
+
+    # Mappa la porta 3001 del computer sulla porta 3000 del container
+    ports:
+      - "3001:3000"
+
+    # L'applicazione viene avviata solo dopo che il database
+    # ha superato il controllo di salute
+    depends_on:
+      db:
+        condition: service_healthy
+
+# Definisce il volume utilizzato per rendere persistenti i dati PostgreSQL
+volumes:
+  pgdata:
