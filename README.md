@@ -76,12 +76,6 @@ Users can create, view, update and execute pathfinding models. They can also man
 
 The Admin can additionally recharge user token balances.
 
-### Sequence Diagram - Model Creation
-
-![Model Creation](src/docs/create%20model.jpeg)
-
-This diagram shows the sequence of operations for creating a new pathfinding model, including JWT authentication, grid validation, token calculation and database operations.
-
 ### Sequence Diagram - Update and Approval
 
 ![Update Approval](src\docs\update%20model.jpeg)
