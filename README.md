@@ -15,7 +15,6 @@ The project also implements a token-based system. Users spend tokens when creati
 - Node.js
 - Express.js
 - TypeScript
-- PostgreSQL
 - Sequelize ORM
 - JWT Authentication
 - RS256
@@ -51,22 +50,8 @@ If the user is not the owner:
 - View the update history of models
 
 
-## 3. Database
 
-The project uses *PostgreSQL* with *Sequelize ORM*.
-
-The main entities are:
-
-- User
-- GridModel
-- ModelVersion
-- UpdateRequest
-
-The database stores the users' token balances, pathfinding models, model versions and update requests.
-
----
-
-## 4. Seed
+## 3. Seed
 
 The project provides a seed script to initialize the database with demo users and pathfinding models.
 
@@ -80,7 +65,7 @@ npm run seed
 
 ---
 
-## 5. UML Diagrams
+## 4. UML Diagrams
 
 ### Use Case Diagram
 
@@ -111,7 +96,7 @@ This diagram shows how the system executes the A* algorithm using a selected mod
 
 ---
 
-## 6. Security
+## 5. Security
 
 The project uses:
 
@@ -129,7 +114,7 @@ When a normal user has no remaining tokens, protected requests are rejected with
 
 ---
 
-## 7. Design Patterns
+## 6. Design Patterns
 
 The project uses several design patterns to separate responsibilities and make the system easier to extend.
 
@@ -144,7 +129,7 @@ Different pathfinding strategies are implemented through:
 
 This allows the pathfinding implementation to be selected according to the model dimensions.
 
-## 8. Docker
+## 7. Docker
 
 The project can be executed using Docker Compose.
 
@@ -156,7 +141,7 @@ Docker is used to run the backend together with the PostgreSQL database.
 
 ---
 
-## 9. Testing
+## 8. Testing
 
 The project uses Jest for automated testing.
 
@@ -170,10 +155,10 @@ npm test
 
 ---
 
-## 10. Conclusion
+## 9. Conclusion
 
 This project provides a REST API for managing pathfinding models on grids.
 
-It combines JWT authentication, PostgreSQL database management, token-based operations, model versioning and update approval.
+It combines JWT authentication, token-based operations, model versioning and update approval.
 
 The backend also provides A* pathfinding execution, validation, security middleware, automated tests, Docker support and Postman API testing.
