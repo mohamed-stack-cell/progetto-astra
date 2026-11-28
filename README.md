@@ -117,16 +117,16 @@ When a normal user has no remaining tokens, protected requests are rejected with
 
 The project uses several design patterns to separate responsibilities and make the system easier to extend.
 
-### Strategy Pattern
+### Design pattern usati 
 
-Different pathfinding strategies are implemented through:
+- **Singleton**
+- **Factory**
+- **Repository**
+- **Chain of Responsibility**
+  **Layered architecture**
 
-- IPathfindingStrategy
-- Strategy2D
-- Strategy3D
-- StrategyFactory
+The A* configuration is chosen per model at creation time, stored with the model, and applied on every execution.
 
-This allows the pathfinding implementation to be selected according to the model dimensions.
 
 ## 7. Docker
 
