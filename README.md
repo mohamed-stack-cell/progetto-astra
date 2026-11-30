@@ -78,7 +78,8 @@ The Admin can additionally recharge user token balances.
 
 ### Sequence Diagram - Model Creation
 
-[Model Creation](src/docs/create%20model.jpeg)
+![Model Creation](src/docs/create%20model.jpeg)
+
 This diagram shows the sequence of operations for creating a new pathfinding model, including JWT authentication, grid validation, token calculation and database operations.
 
 ### Sequence Diagram - Update and Approval
@@ -112,23 +113,33 @@ The JWT contains user metadata, while the token balance is stored in the databas
 When a normal user has no remaining tokens, protected requests are rejected with 401 Unauthorized.
 
 ---
+## 6. Middleware e gestione degli errori
 
-## 6. Design Patterns
+L'applicazione usa i middleware di Express per tre scopi, nell'ordine in cui vengono eseguiti:
+
+1. **Autenticazione e autorizzazione**: `authenticate` verifica il JWT (RS256) con la chiave pubblica e blocca con 401 le richieste senza token valido o con credito esaurito; `isAdmin` restituisce 403 se l'utente non ha il ruolo admin.
+2. **Validazione**: i middleware `validate*` controllano parametri e body (griglia, coordinate, valori 0/1, id numerici) prima che la richiesta arrivi al controller.
+3. **Gestione degli errori**: `notFoundHandler` genera un 404 per le rotte inesistenti, ed `errorHandler`, registrato per ultimo in `app.ts`, intercetta tutti gli errori.
+
+**Come funziona il flusso degli errori.** I service non costruiscono risposte HTTP: sollevano un'eccezione tramite `ErrorFactory` (es. `throw ErrorFactory.paymentRequired(...)`). L'errore risale fino all'`errorHandler`, che lo trasforma in una risposta JSON uniforme `{ "error": "..." }` con il codice di stato corretto. Gli errori imprevisti producono un 500 senza esporre i dettagli interni, e un JSON malformato nel body produce un 400.
+
+## 7. Design Patterns
 
 The project uses several design patterns to separate responsibilities and make the system easier to extend.
 
 ### Design pattern usati 
 
-- **Singleton**
-- **Factory**
-- **Repository**
-- **Chain of Responsibility**
-  **Layered architecture**
+### Design pattern usati e motivazione
+
+- **Singleton** (`config/database.ts`): il progetto esegue molte operazioni che modificano il credito dentro transazioni; avere un'unica istanza Sequelize, e quindi un unico pool di connessioni, evita di aprire connessioni multiple e garantisce che tutti i service lavorino sullo stesso database.
+- **Factory** (`errors/AppError.ts`, `ErrorFactory`): gli errori HTTP (400, 401, 402, 403, 404, 500) vengono creati in un solo punto. In questo modo i service sollevano eccezioni significative senza conoscere i codici di stato, e cambiare un messaggio o un codice richiede una sola modifica.
+- **Repository** (`src/repositories`): le query a ogni tabella sono raccolte in una classe dedicata. La logica di business (costi, permessi, approvazioni) resta nei service e non è mescolata con le query, e il codice risulta più leggibile e testabile.
+- **Chain of Responsibility** (middleware Express): la traccia richiede l'uso dei middleware. Ogni richiesta attraversa una catena in cui ogni anello ha una sola responsabilità (`authenticate` → `isAdmin` → `validate` → controller → `errorHandler`) e può interromperla con un errore. Così autenticazione, autorizzazione e validazione non sono ripetute in ogni controller.
+- **Layered architecture** (routes → controllers → services → repositories → models): separa gestione HTTP, logica di business e persistenza, in modo che ogni strato possa essere modificato senza toccare gli altri.
 
 The A* configuration is chosen per model at creation time, stored with the model, and applied on every execution.
 
-
-## 7. Docker
+## 8. Docker
 
 The project can be executed using Docker Compose.
 
@@ -136,11 +147,11 @@ bash
 docker compose up --build
 
 
-Docker is used to run the backend together with the PostgreSQL database.
+Docker is used to run the backend 
 
 ---
 
-## 8. Testing
+## 9. Testing
 
 The project uses Jest for automated testing.
 
@@ -154,7 +165,7 @@ npm test
 
 ---
 
-## 9. Conclusion
+## 10. Conclusion
 
 This project provides a REST API for managing pathfinding models on grids.
 
