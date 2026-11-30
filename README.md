@@ -100,14 +100,8 @@ This diagram shows how the system executes the A* algorithm using a selected mod
 
 The project uses:
 
-- JWT Authentication
-- RS256
-- Authentication Middleware
-- Role Authorization Middleware
-- Token/Credit Middleware
-- Validation Middleware
-- Global Error Handler
-
+- Authentication Middleware (verifica JWT RS256 e controllo del credito)
+- Role Authorization Middleware (`isAdmin`)
 The JWT contains user metadata, while the token balance is stored in the database.
 
 When a normal user has no remaining tokens, protected requests are rejected with 401 Unauthorized.
@@ -155,13 +149,19 @@ Docker is used to run the backend
 
 The project uses Jest for automated testing.
 
-Tests cover important parts of the application, including authentication, credit checking, grid validation, update authorization and 3D pathfinding.
 
-Run the tests with:
+`npm test` esegue tanti test: autenticazione JWT (401 senza token, con chiave sbagliata o con credito esaurito; 403 per un non admin), algoritmo A* (percorso minimo, percorso inesistente, costo diagonale) e validazione di griglia e richieste di aggiornamento
 
-bash
-npm test
+### Test con Postman / Newman
 
+La collection è in `postman/collection.json` (37 richieste con test) e le variabili in `postman/environment.json` (URL e JWT degli utenti di demo). Su un database appena creato:
+
+```bash
+docker compose down -v && docker compose up --build -d
+npx newman run postman/collection.json -e postman/environment.json
+```
+
+In Postman: *Import* di entrambi i file, selezionare l'environment e lanciare *Run collection*.
 
 ---
 
