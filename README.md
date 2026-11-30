@@ -2,7 +2,7 @@
 
 ## 1. Project Objective
 
-Pathfinding Backend is a REST API developed using Node.js, Express.js, TypeScript and PostgreSQL.
+Pathfinding Backend is a REST API developed using Node.js, Express.js, TypeScript.
 
 The goal of the project is to manage pathfinding models represented by grids. Authenticated users can create models, update grid cells and execute pathfinding operations using the A* algorithm.
 
